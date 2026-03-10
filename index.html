@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Mines Game</title>
+
+<style>
+body{
+background:#0f172a;
+color:white;
+font-family:Arial;
+text-align:center;
+}
+
+#board{
+display:grid;
+grid-template-columns:repeat(5,80px);
+gap:10px;
+justify-content:center;
+margin-top:30px;
+}
+
+.tile{
+width:80px;
+height:80px;
+background:#1e293b;
+border-radius:10px;
+cursor:pointer;
+display:flex;
+align-items:center;
+justify-content:center;
+overflow:hidden;
+}
+
+.tile img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>Mines Game</h2>
+
+<p>Upload gambar untuk tile reward</p>
+
+<input type="file" id="upload" accept="image/*">
+
+<br><br>
+
+<button onclick="startGame()">Start Game</button>
+
+<div id="board"></div>
+
+<script>
+
+const board=document.getElementById("board")
+const upload=document.getElementById("upload")
+
+let imageData=null
+
+const totalTiles=25
+const minesCount=5
+
+upload.addEventListener("change",function(){
+
+const file=this.files[0]
+
+if(!file){
+alert("Pilih gambar dulu")
+return
+}
+
+const reader=new FileReader()
+
+reader.onload=function(e){
+
+imageData=e.target.result
+
+}
+
+reader.readAsDataURL(file)
+
+})
+
+function startGame(){
+
+if(!imageData){
+alert("Upload gambar dulu")
+return
+}
+
+board.innerHTML=""
+
+let mines=[]
+
+while(mines.length<minesCount){
+
+let r=Math.floor(Math.random()*totalTiles)
+
+if(!mines.includes(r)){
+mines.push(r)
+}
+
+}
+
+for(let i=0;i<totalTiles;i++){
+
+let tile=document.createElement("div")
+tile.className="tile"
+
+tile.onclick=function(){
+
+if(mines.includes(i)){
+
+tile.innerHTML="💣"
+
+alert("Boom! Game Over")
+
+}else{
+
+tile.innerHTML='<img src="'+imageData+'">'
+
+}
+
+}
+
+board.appendChild(tile)
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
